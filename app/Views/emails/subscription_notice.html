@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{titulo_email}}</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f2f4f7;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .container {
+        max-width: 600px;
+        margin: 30px auto;
+        background: #ffffff;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      }
+      .header {
+        background: {{cor_destaque}};
+        color: #ffffff;
+        padding: 24px 28px;
+        text-align: center;
+      }
+      .header h1 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 700;
+      }
+      .badge {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.2);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+      }
+      .content {
+        padding: 28px;
+        color: #333333;
+      }
+      .content p {
+        line-height: 1.6;
+        margin: 0 0 14px 0;
+        font-size: 15px;
+      }
+      .summary-box {
+        background: #f8f9fa;
+        border: 1px solid #e5e7eb;
+        border-left: 4px solid {{cor_destaque}};
+        border-radius: 6px;
+        padding: 16px;
+        margin: 18px 0;
+      }
+      .summary-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 5px 0;
+        font-size: 14px;
+      }
+      .summary-label {
+        color: #6b7280;
+      }
+      .summary-value {
+        font-weight: 700;
+        color: #111827;
+      }
+      .button-wrap {
+        text-align: center;
+        margin: 24px 0 12px 0;
+      }
+      a.button {
+        display: inline-block;
+        padding: 13px 26px;
+        background-color: {{cor_destaque}};
+        color: #ffffff !important;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .hint {
+        font-size: 13px;
+        color: #6b7280;
+        margin-top: 16px;
+      }
+      .footer {
+        background: #eeeeee;
+        padding: 16px;
+        text-align: center;
+        font-size: 12px;
+        color: #666666;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Olá, {{nome_cliente}}!</h1>
+        <div class="badge">{{badge_status}}</div>
+      </div>
+      <div class="content">
+        <p>{{mensagem_principal}}</p>
+        <p>{{mensagem_secundaria}}</p>
+
+        <div class="summary-box">
+          <div class="summary-row">
+            <span class="summary-label">Referência:</span>
+            <span class="summary-value">{{referencia}}</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Valor:</span>
+            <span class="summary-value">{{valor}}</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Vencimento:</span>
+            <span class="summary-value">{{vencimento}}</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Data limite antes do bloqueio:</span>
+            <span class="summary-value">{{data_bloqueio}}</span>
+          </div>
+        </div>
+
+        <div class="button-wrap">
+          <a href="{{link_pagamento}}" class="button">Acessar e Pagar Mensalidade</a>
+        </div>
+
+        <div class="pix-box" style="margin:20px 0;padding:16px;background:#f8f9fa;border:1px solid #e5e7eb;border-radius:6px;text-align:center;">
+          <p style="margin:0 0 10px 0;font-weight:700;font-size:14px;color:#111827;">Pague via Pix</p>
+          {{bloco_qr_code}}
+          <p style="margin:10px 0 6px 0;font-size:12px;color:#6b7280;">Pix Copia e Cola:</p>
+          <div style="background:#ffffff;border:1px dashed #cbd5e1;border-radius:4px;padding:10px;font-family:monospace;font-size:12px;word-break:break-all;color:#111827;text-align:left;">
+            {{pix_copia_cola}}
+          </div>
+        </div>
+
+        <p class="hint">
+          Se você já realizou o pagamento, por favor desconsidere este aviso. A liberação ocorre automaticamente após a confirmação.
+        </p>
+      </div>
+      <div class="footer">
+        &copy; {{ano_atual}} {{nome_da_empresa}} - Todos os direitos reservados.
+      </div>
+    </div>
+  </body>
+</html>

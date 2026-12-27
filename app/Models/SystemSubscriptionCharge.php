@@ -24,6 +24,8 @@ class SystemSubscriptionCharge extends Model
         'paid_at',
         'last_webhook_event',
         'last_sync_at',
+        'last_email_notice_stage',
+        'last_email_notice_at',
         'raw_payload',
         'created_at',
         'updated_at',
