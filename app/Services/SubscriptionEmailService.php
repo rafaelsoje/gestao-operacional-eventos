@@ -66,10 +66,6 @@ class SubscriptionEmailService
         $headers  = "MIME-Version: 1.0\r\n";
         $headers .= "Content-type: text/html; charset=UTF-8\r\n";
         $headers .= "From: Rafael Soje <contato@rafaelsoje.com>\r\n";
-        $bcc = trim((string)env('SUBSCRIPTION_NOTICE_BCC', 'contato@rafaelsoje.com'));
-        if ($bcc !== '') {
-            $headers .= "Bcc: {$bcc}\r\n";
-        }
 
         if (!$sendFn($recipient['email'], $encodedSubject, $emailData['html'], $headers)) {
             return ['sent' => false, 'stage' => $stage, 'reason' => 'mail_failed', 'recipient' => $recipient['email']];
@@ -84,6 +80,11 @@ class SubscriptionEmailService
             'title' => 'AVISO DE MENSALIDADE POR E-MAIL',
             'description' => "Enviado e-mail ({$stage}) da competência {$charge->month_ref} para {$recipient['email']} em " . date('Y-m-d H:i:s'),
         ]);
+
+        (new TelegramService())->send(
+            "E-mail de cobrança ({$stage}) da mensalidade {$charge->month_ref} enviado para {$recipient['email']}.",
+            TelegramService::EVENT_GENERAL
+        );
 
         return ['sent' => true, 'stage' => $stage, 'reason' => 'sent', 'recipient' => $recipient['email']];
     }
