@@ -163,16 +163,8 @@ class SubscriptionEmailService
         }
 
         $pixPayload = trim((string)($charge->pix_payload ?? ''));
-        $qrCodeBase64 = trim((string)($charge->pix_qr_code ?? ''));
         $blocoQrCode = '';
-        if ($qrCodeBase64 !== '') {
-            $src = str_starts_with($qrCodeBase64, 'data:image')
-                ? $qrCodeBase64
-                : 'data:image/png;base64,' . $qrCodeBase64;
-            $blocoQrCode = '<div style="display:inline-block;padding:8px;background:#fff;border:1px solid #e5e7eb;border-radius:6px;margin-bottom:8px;">'
-                . '<img src="' . htmlspecialchars($src, ENT_QUOTES, 'UTF-8') . '" alt="QR Code Pix" width="160" height="160" style="display:block;" />'
-                . '</div>';
-        } elseif ($pixPayload !== '') {
+        if ($pixPayload !== '') {
             $qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=' . rawurlencode($pixPayload);
             $blocoQrCode = '<div style="display:inline-block;padding:8px;background:#fff;border:1px solid #e5e7eb;border-radius:6px;margin-bottom:8px;">'
                 . '<img src="' . $qrUrl . '" alt="QR Code Pix" width="160" height="160" style="display:block;" />'
