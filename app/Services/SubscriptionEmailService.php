@@ -92,9 +92,6 @@ class SubscriptionEmailService
         if ((int)($state['days_overdue'] ?? 0) > 0) {
             return 'overdue';
         }
-        if (!empty($state['warning'])) {
-            return 'warning';
-        }
 
         return null;
     }

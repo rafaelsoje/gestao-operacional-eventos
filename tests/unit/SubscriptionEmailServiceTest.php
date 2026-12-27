@@ -21,7 +21,7 @@ final class SubscriptionEmailServiceTest extends CIUnitTestCase
             'warning' => true,
         ]));
 
-        $this->assertSame('warning', $service->resolveNoticeStage([
+        $this->assertNull($service->resolveNoticeStage([
             'blocked' => false,
             'days_overdue' => 0,
             'warning' => true,
