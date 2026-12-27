@@ -45,7 +45,14 @@ class SubscriptionEmailService
 
         $lastStage = (string)($charge->last_email_notice_stage ?? '');
         if ($lastStage !== '' && (self::STAGE_ORDER[$lastStage] ?? 0) >= (self::STAGE_ORDER[$stage] ?? 0)) {
-            return ['sent' => false, 'stage' => $stage, 'reason' => 'already_notified'];
+            $canRepeatBlocked = $stage === 'blocked'
+                && $lastStage === 'blocked'
+                && !empty($charge->last_email_notice_at)
+                && strtotime((string)$charge->last_email_notice_at) <= strtotime('-7 days');
+
+            if (!$canRepeatBlocked) {
+                return ['sent' => false, 'stage' => $stage, 'reason' => 'already_notified'];
+            }
         }
 
         $recipient = $this->resolveRecipient();
