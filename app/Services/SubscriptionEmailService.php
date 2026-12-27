@@ -66,6 +66,10 @@ class SubscriptionEmailService
         $headers  = "MIME-Version: 1.0\r\n";
         $headers .= "Content-type: text/html; charset=UTF-8\r\n";
         $headers .= "From: Rafael Soje <contato@rafaelsoje.com>\r\n";
+        $bcc = trim((string)env('SUBSCRIPTION_NOTICE_BCC', 'contato@rafaelsoje.com'));
+        if ($bcc !== '') {
+            $headers .= "Bcc: {$bcc}\r\n";
+        }
 
         if (!$sendFn($recipient['email'], $encodedSubject, $emailData['html'], $headers)) {
             return ['sent' => false, 'stage' => $stage, 'reason' => 'mail_failed', 'recipient' => $recipient['email']];
